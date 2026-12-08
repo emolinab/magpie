@@ -15,6 +15,7 @@ parameters
  i21_import_supply_scenario(t_all)                         Time-varying scalar on import supply ratios for scenario experiments (1)
  i21_flexBand_lib_factor(t_all)                            Time-varying scalar on the flexibility window width (1)
  p21_import_supply_sum(i_im,t_all,k_trade)                 Sum of import supply ratios across all exporters after scenario scaling (1)
+ p21_legume_reduction_phasein(t_all)                       Time-varying fraction of the legume import reduction applied
 ;
 
 variables

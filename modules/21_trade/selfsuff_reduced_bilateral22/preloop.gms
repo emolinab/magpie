@@ -98,18 +98,24 @@ i21_trade_bilat_flexBand_capped(t_all,i_ex,i_im,k_trade) =
 i21_import_supply_scenario(t_all) = 1;
 m_linear_time_interpol(i21_import_supply_scenario,sm_fix_SSP2,s21_import_supply_scenario_targetyear,1,s21_import_supply_scenario);
 
+
 * Apply scenario adjustments to import supply historical for future periods.
 * f21_trade_scenario_adjustments currently remains
 * all zeros so this addition has no effect until changes made in preprocessing
+
+p21_legume_reduction_phasein(t_all) = 0;
+m_linear_time_interpol(p21_legume_reduction_phasein, sm_fix_SSP2, s21_reduce_legumes_targetyear, 0, s21_reduce_legumes);
+
 if ((s21_trade_scenario_adjustments = 1),
   loop(t_all$(m_year(t_all) > sm_fix_SSP2),
    i21_import_supply_historical(i_ex,i_im,t_all,k_trade) =
     i21_import_supply_historical(i_ex,i_im,t_all,k_trade)
     + f21_trade_scenario_adjustments(i_ex,i_im,t_all,k_trade);
 
-    i21_import_supply_historical(i_ex,EUR,t_all,trade_legumes) = 
-    i21_import_supply_historical(i_ex,EUR,t_all,trade_legumes) - 
-    s21_reduce_legumes*i21_import_supply_historical(i_ex,EUR,t_all,trade_legumes); 
+    i21_import_supply_historical(i_ex,EUR,t_all,trade_legumes) =
+    i21_import_supply_historical(i_ex,EUR,t_all,trade_legumes)
+    * (1 - p21_legume_reduction_phasein(t_all));
+
   );
 );
 

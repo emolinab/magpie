@@ -25,6 +25,7 @@ scalars
   s21_min_trade_margin_forestry           Minimum trade margin for forestry products (USD17MER per tDM)          / 62 /
   s21_trade_scenario_adjustments          Switch to apply scenario adjustments to import supply (0=off 1=on)     / 0 /
   s21_reduce_legumes                      Which fraction is used to reduce the legumes import supply ratio       /0.5/
+  s21_reduce_legumes_targetyear           Target year by which the legume import reduction is fully applied     / 2050 /     
 ;
 
 table f21_self_suff(t_all,h,kall) Superregional self-sufficiency rates (1)
